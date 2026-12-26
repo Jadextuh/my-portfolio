@@ -11,9 +11,10 @@ export default function Footer() {
 
           <div className="flex gap-4">
             <a
-              href="https://t.me/your_username"
+              href="https://t.me/Jadextuh"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Telegram"
               className="text-gray-400 hover:text-purple-400 transition-colors"
             >
               <MessageCircle size={24} />
@@ -22,12 +23,14 @@ export default function Footer() {
               href="https://github.com/Jadextuh"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub"
               className="text-gray-400 hover:text-purple-400 transition-colors"
             >
               <Code2 size={24} />
             </a>
             <a
-              href="mailto:your@email.com"
+              href="mailto:jadextah@gmail.com"
+              aria-label="Email"
               className="text-gray-400 hover:text-purple-400 transition-colors"
             >
               <Mail size={24} />

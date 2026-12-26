@@ -92,9 +92,12 @@ export default function Portfolio() {
                           href={project.githubLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 ghost-btn text-gray-300 rounded-lg flex items-center justify-center"
+                          aria-label={`Исходный код проекта «${project.title}» на GitHub`}
+                          title="Исходный код на GitHub"
+                          className={`${showBotLink ? "" : "flex-1"} px-4 py-2 ghost-btn text-gray-300 rounded-lg font-medium flex items-center justify-center gap-2`}
                         >
                           <Code2 size={18} />
+                          {!showBotLink && <span>Исходный код</span>}
                         </a>
                       )}
                     </div>

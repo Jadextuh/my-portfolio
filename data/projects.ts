@@ -80,7 +80,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "aiogram 3", "openpyxl (Excel)", "APScheduler", "FSM"],
     botLink: "",
-    githubLink: "",
+    githubLink: "https://github.com/Jadextuh/zapis-bot",
     preview: "/zapis-preview.png",
     screenshots: [
       { title: "Главное меню", description: "Выбор действия: записаться на услугу или посмотреть свои записи", src: "/zapis-1.png" },

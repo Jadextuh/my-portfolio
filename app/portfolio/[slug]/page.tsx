@@ -1,9 +1,50 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ExternalLink, Code2, Check, Bot } from "lucide-react";
 import { projects } from "@/data/projects";
 
-export const instant = false;
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+
+  if (!project) {
+    return { title: "Проект не найден" };
+  }
+
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    alternates: { canonical: `/portfolio/${project.slug}` },
+    openGraph: {
+      type: "article",
+      title: `${project.title} — кейс`,
+      description: project.shortDescription,
+      url: `/portfolio/${project.slug}`,
+      images: [
+        {
+          url: project.preview,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — кейс`,
+      description: project.shortDescription,
+      images: [project.preview],
+    },
+  };
+}
 
 function hasLink(link: string): boolean {
   return !!link && link.trim() !== "" && link.trim() !== "#";
@@ -41,7 +82,7 @@ export default async function ProjectPage({
 
         <div className="mb-12">
           <div className="flex items-center gap-4 mb-4">
-            <Bot className="text-purple-400" size={40} />
+            <Bot className="text-purple-400 shrink-0" size={40} />
             <h1 className="text-4xl md:text-5xl font-bold text-white">
               {project.title}
             </h1>
@@ -93,11 +134,13 @@ export default async function ProjectPage({
             {project.screenshots.map((shot) => (
               <div key={shot.title} className="dark-card rounded-xl overflow-hidden">
                 {shot.src ? (
-                  <div className="w-full h-80 bg-[#0a0e27]/50">
-                    <img
+                  <div className="relative w-full h-80 bg-[#0a0e27]/50">
+                    <Image
                       src={shot.src}
                       alt={shot.title}
-                      className="w-full h-full object-contain"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-contain"
                     />
                   </div>
                 ) : (
@@ -120,7 +163,7 @@ export default async function ProjectPage({
             {project.detailedFeatures.map((feat) => (
               <div key={feat.title} className="dark-card rounded-xl p-6">
                 <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                  <Check className="text-purple-400" size={20} />
+                  <Check className="text-purple-400 shrink-0" size={20} />
                   {feat.title}
                 </h3>
                 <p className="text-gray-400 leading-relaxed">{feat.description}</p>
@@ -155,7 +198,7 @@ export default async function ProjectPage({
           </ul>
         </section>
 
-        <div className="border-t border-purple-500/20 pt-8 flex justify-between items-center">
+        <div className="border-t border-purple-500/20 pt-8 flex flex-wrap justify-between items-center gap-4">
           <Link
             href="/#portfolio"
             className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-medium"
