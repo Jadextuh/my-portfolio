@@ -38,6 +38,7 @@ export default function Portfolio() {
                       src={project.preview}
                       alt={project.title}
                       fill
+                      quality={90}
                       className="object-cover transition-transform duration-500 hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
@@ -75,13 +76,13 @@ export default function Portfolio() {
                   </div>
 
                   {showExternalLinks && (
-                    <div className="flex gap-3 mb-3">
+                    <div className="flex flex-col gap-3 mb-3">
                       {showBotLink && (
                         <a
                           href={project.botLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 px-4 py-2 gradient-btn text-white rounded-lg font-medium flex items-center justify-center gap-2"
+                          className="w-full px-4 py-2 gradient-btn text-white rounded-lg font-medium flex items-center justify-center gap-2"
                         >
                           <ExternalLink size={18} />
                           Открыть бота
@@ -92,12 +93,10 @@ export default function Portfolio() {
                           href={project.githubLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Исходный код проекта «${project.title}» на GitHub`}
-                          title="Исходный код на GitHub"
-                          className={`${showBotLink ? "" : "flex-1"} px-4 py-2 ghost-btn text-gray-300 rounded-lg font-medium flex items-center justify-center gap-2`}
+                          className="w-full px-4 py-2 ghost-btn text-gray-300 rounded-lg font-medium flex items-center justify-center gap-2"
                         >
                           <Code2 size={18} />
-                          {!showBotLink && <span>Исходный код</span>}
+                          Исходный код
                         </a>
                       )}
                     </div>

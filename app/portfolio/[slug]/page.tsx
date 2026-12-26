@@ -139,6 +139,7 @@ export default async function ProjectPage({
                       src={shot.src}
                       alt={shot.title}
                       fill
+                      quality={90}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-contain"
                     />

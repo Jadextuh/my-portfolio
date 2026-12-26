@@ -99,8 +99,9 @@ export default function Hero() {
             <Image
               src="/avatar.png"
               alt="Андрей — Fullstack-разработчик"
-              width={720}
-              height={937}
+              width={864}
+              height={1124}
+              quality={90}
               priority
               sizes="(max-width: 640px) 260px, (max-width: 768px) 310px, (max-width: 1024px) 350px, 390px"
               className="relative z-10 w-full h-auto select-none drop-shadow-[0_24px_60px_rgba(0,0,0,0.55)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_99%)] [-webkit-mask-image:linear-gradient(to_bottom,black_70%,transparent_99%)]"
